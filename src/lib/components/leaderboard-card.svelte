@@ -1,5 +1,5 @@
 <script lang="ts">
-    import * as Card from "#lib/components/ui/card/index.js";
+    import {Card, CardContent, CardHeader, CardTitle} from "#lib/components/ui/card";
     import Skeleton from "#lib/components/ui/skeleton/skeleton.svelte";
     import type {LeaderboardGroup} from "#lib/server/db/stats";
 
@@ -15,16 +15,16 @@
 </script>
 
 <!-- Fixed height container with flex column layout -->
-<Card.Root class="h-168.75 flex flex-col shadow-sm border border-border">
-    <Card.Header class="border-b py-3 px-4 shrink-0">
-        <Card.Title class="text-lg flex items-center gap-2">
+<Card class="h-168.75 flex flex-col shadow-sm">
+    <CardHeader class="border-b py-3 px-4 shrink-0">
+        <CardTitle class="text-lg flex items-center gap-2">
             <span>{leaderboard.icon}</span>
             <span>{leaderboard.title}</span>
-        </Card.Title>
-    </Card.Header>
+        </CardTitle>
+    </CardHeader>
 
     <!-- Scrollable content area that fills remaining space -->
-    <Card.Content class="flex-1 overflow-y-auto divide-y divide-border px-4 py-0">
+    <CardContent class="flex-1 overflow-y-auto divide-y divide-border px-4 py-0">
         {#if loading}
             <!-- Skeleton Loading State -->
             {#each skeletonRows as _, index (index)}
@@ -61,5 +61,5 @@
                 </div>
             {/each}
         {/if}
-    </Card.Content>
-</Card.Root>
+    </CardContent>
+</Card>
